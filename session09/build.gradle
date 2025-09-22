@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'war'   // Spring MVC thường deploy dạng WAR
+}
+
+group 'com.ra'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    junitVersion = '5.10.2'
+}
+
+sourceCompatibility = '1.8'
+targetCompatibility = '1.8'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    // 1. Spring MVC
+    implementation 'org.springframework:spring-webmvc:5.3.30'
+
+    // 2. Spring ORM (tích hợp Hibernate với Spring)
+    implementation 'org.springframework:spring-orm:5.3.30'
+
+    // 3. Hibernate core
+    implementation 'org.hibernate:hibernate-core:5.6.15.Final'
+
+    // 4. MySQL JDBC driver
+    implementation 'mysql:mysql-connector-java:8.0.33'
+
+    // 5. JSTL cho JSP
+    implementation 'javax.servlet:jstl:1.2'
+
+    // 6. Servlet API (container như Tomcat cung cấp → chỉ khai báo provided)
+    providedCompile 'javax.servlet:javax.servlet-api:4.0.1'
+
+    // 7. JUnit Test
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+    // 8/ Lombok - Tự set contructor get set toString
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+    //Nếu thêm thì thêm entitymanagerment 5.3.6
+
+}
+
+test {
+    useJUnitPlatform()
+}
